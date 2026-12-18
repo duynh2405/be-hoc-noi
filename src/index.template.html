@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Bé học tiếng thú</title>
+<meta name="claude:search" content="Thẻ học nói cho trẻ nhỏ theo chủ đề: con vật (ảnh thật và tiếng kêu thật), gia đình, đồ vật, đồ chơi, màu sắc, hoa quả, xe cộ. Chạm vào thẻ để nghe đọc tên, nút xoay đổi ảnh và tiếng kêu ngẫu nhiên. Màu pastel, nút to, dùng được trên điện thoại và máy tính bảng. Còn gọi là flashcard cho bé, game học nói.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: thanh tab chủ đề ở trên, bên dưới là lưới 8 thẻ lớn (4x2 khi ngang, 2x4 khi dọc); màu chủ đạo đổi theo tab. */
+  :root {
+    --bg: #FFF4DC;
+    --ink: #4A3B52;
+    --ink-soft: #8A7A92;
+    --shadow: rgba(74, 59, 82, 0.18);
+    --theme: #F2728A;
+    --display: "Baloo 2", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%; margin: 0; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--display);
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; touch-action: manipulation; overscroll-behavior: none;
+  }
+  body {
+    display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background-image: radial-gradient(circle at 20px 20px, rgba(255, 190, 90, .22) 3px, transparent 4px);
+    background-size: 56px 56px;
+  }
+  header { display: flex; align-items: center; gap: 10px; padding: 8px 16px 2px; min-height: 52px; }
+  h1 { margin: 0; font-size: clamp(18px, 2.6vw, 26px); font-weight: 800; white-space: nowrap; }
+  h1 span { color: var(--theme); }
+  @media (max-height: 520px) { h1 { display: none; } }
+  .tabs { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; scroll-snap-align: start; display: flex; align-items: center; gap: 6px;
+    font: 800 clamp(15px, 2vw, 19px)/1 var(--display); color: var(--ink);
+    background: #fff; border: 0; border-radius: 999px; padding: 9px 16px 10px; cursor: pointer;
+    box-shadow: 0 4px 0 var(--tc), 0 6px 10px var(--shadow);
+    transition: transform .12s ease;
+  }
+  .tab .ic { font-size: 1.25em; line-height: 1; }
+  .tab[aria-selected="true"] { background: var(--tc); color: #fff; transform: translateY(-1px); }
+  .tab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tc); }
+  .small {
+    flex: 0 0 auto; font: 600 14px/1 var(--display); color: var(--ink-soft);
+    background: rgba(255,255,255,.75); border: 2px solid rgba(74,59,82,.15);
+    border-radius: 999px; padding: 8px 12px; cursor: pointer;
+  }
+  .small:focus-visible, .tab:focus-visible, .card:focus-visible, .rbtn:focus-visible { outline: 4px solid #4A8FE7; outline-offset: 3px; }
+
+  .grid {
+    flex: 1; min-height: 0; display: grid; gap: clamp(10px, 1.8vw, 20px);
+    padding: 6px clamp(14px, 2.4vw, 28px) clamp(14px, 2.4vw, 28px);
+    grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  @media (orientation: portrait) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .card {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    min-width: 0; min-height: 0; padding: 8px 8px 6px;
+    border: 0; border-radius: 30px; cursor: pointer; font-family: var(--display);
+    background: var(--c); box-shadow: 0 8px 0 var(--d), 0 14px 22px var(--shadow);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .card:active { transform: translateY(5px) scale(.985); box-shadow: 0 3px 0 var(--d), 0 6px 12px var(--shadow); }
+  .art { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; container-type: size; }
+  .art img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; border-radius: 22px; transition: opacity .25s ease; pointer-events: none; }
+  .art img.fade { opacity: 0; }
+  .emoji { font-size: min(62cqw, 78cqh); line-height: 1; filter: drop-shadow(0 6px 0 rgba(0,0,0,.08)); animation: bob 3.2s ease-in-out infinite alternate; animation-delay: var(--delay, 0s); font-family: "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; }
+  .swatch { width: min(74cqw, 90cqh); height: min(74cqw, 90cqh); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.55) 0 14%, transparent 15%), var(--sw); box-shadow: inset 0 -10px 0 rgba(0,0,0,.12), 0 8px 0 rgba(0,0,0,.08); animation: bob 3.2s ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+  .name { font-weight: 800; font-size: clamp(18px, 2.6vw, 30px); color: var(--ink); line-height: 1.1; padding: 2px 0; }
+
+  .rbtn {
+    position: absolute; right: 8px; top: 8px; z-index: 4; width: 52px; height: 52px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,.92); color: var(--d); display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 0 rgba(0,0,0,.14), 0 6px 10px var(--shadow); cursor: pointer; padding: 0;
+  }
+  .rbtn svg { width: 30px; height: 30px; }
+  .rbtn.spin svg { animation: spin .55s ease; }
+  .rbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.14); }
+  .rbtn.cam { right: auto; left: 8px; width: 44px; height: 44px; }
+  .rbtn.cam svg { width: 24px; height: 24px; }
+  .rbtn.del { top: auto; bottom: 46px; left: 8px; right: auto; width: 36px; height: 36px; font: 800 20px/1 var(--display); }
+
+  .word {
+    position: absolute; left: 50%; top: 4%; z-index: 3; pointer-events: none;
+    transform: translate(-50%, 0) scale(0); opacity: 0; white-space: nowrap;
+    font-weight: 800; font-size: clamp(26px, 4.4vw, 52px); color: #fff;
+    background: var(--d); padding: 2px 22px 6px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.14);
+  }
+  .card.pop .word { animation: word 1.5s ease-out forwards; }
+  .card.pop .art { animation: wiggle .75s ease-in-out; }
+  .part { position: absolute; left: 50%; top: 46%; width: 30px; height: 30px; margin: -15px 0 0 -15px; pointer-events: none; z-index: 2; animation: burst .95s ease-out forwards; }
+
+  @keyframes bob { from { transform: translateY(0) rotate(-1.5deg); } to { transform: translateY(-6px) rotate(1.5deg); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wiggle {
+    0% { transform: scale(1) rotate(0); } 15% { transform: scale(1.1, .9) rotate(-3deg); }
+    32% { transform: scale(.94, 1.1) rotate(4deg) translateY(-8px); } 52% { transform: scale(1.06, .95) rotate(-4deg); }
+    72% { transform: scale(.98, 1.03) rotate(2deg); } 100% { transform: scale(1) rotate(0); }
+  }
+  @keyframes word {
+    0% { transform: translate(-50%, 14px) scale(.2); opacity: 0; } 14% { transform: translate(-50%, -4px) scale(1.12); opacity: 1; }
+    26% { transform: translate(-50%, 0) scale(1); opacity: 1; } 78% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -14px) scale(.9); opacity: 0; }
+  }
+  @keyframes burst { 0% { transform: translate(0,0) scale(.3) rotate(0); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); opacity: 0; } }
+
+  #credits { position: fixed; inset: 0; z-index: 20; background: rgba(74,59,82,.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #credits[hidden] { display: none; }
+  #credits .panel { background: #fff; border-radius: 22px; padding: 18px 22px; max-width: 640px; max-height: 92%; overflow: auto; font-size: 14px; -webkit-user-select: text; user-select: text; }
+  #credits h2 { margin: 0 0 4px; font-size: 20px; }
+  #credits h3 { margin: 12px 0 2px; font-size: 15px; }
+  #credits ul { padding-left: 18px; margin: 4px 0; }
+  #credits p { margin: 4px 0; }
+
+  @media (prefers-reduced-motion: reduce) { .emoji, .swatch, .rbtn.spin svg { animation: none; } .card.pop .art { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bé học <span>nói</span></h1>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Chủ đề"></nav>
+  <button class="small" id="creditBtn" type="button">Ghi công</button>
+  <button class="small" id="voiceBtn" type="button" aria-pressed="true">Giọng đọc: Bật</button>
+</header>
+<main class="grid" id="grid"></main>
+<input type="file" id="photoInput" accept="image/*" hidden>
+<div id="credits" hidden>
+  <div class="panel">
+    <h2>Ghi công</h2>
+    <p>Ảnh và tiếng con vật lấy từ Wikimedia Commons (giấy phép mở), đã thu nhỏ, cắt ngắn và chỉnh âm lượng. Biểu tượng đồ vật dùng bộ chữ biểu tượng của máy.</p>
+    <div id="creditList"></div>
+    <button class="small" id="creditClose" type="button">Đóng</button>
+  </div>
+</div>
+
+<script>
+(() => {
+/*__DATA__*/
+
+  const rnd = n => Math.floor(Math.random() * n);
+  const PALETTE = [['#FFDDAE', '#E8A04C'], ['#CDE6FF', '#5A9BE0'], ['#D6F1C6', '#5DB04A'], ['#FFF1A6', '#E0A800'],
+                   ['#FFD0D8', '#E5707F'], ['#E5D3FF', '#9566D9'], ['#C8EFEA', '#34A89B'], ['#FFD9EC', '#E0629E']];
+
+  const THEMES = [
+    { id: 'animals', name: 'Con vật', ic: '🐶', color: '#F28C38', items: [
+      { id: 'cat', name: 'Con mèo', word: 'Meo meo!' }, { id: 'dog', name: 'Con chó', word: 'Gâu gâu!' },
+      { id: 'cow', name: 'Con bò', word: 'Ùm bò!' }, { id: 'duck', name: 'Con vịt', word: 'Cạp cạp!' },
+      { id: 'chicken', name: 'Con gà', word: 'Cục tác!' }, { id: 'pig', name: 'Con lợn', word: 'Ụt ịt!' },
+      { id: 'sheep', name: 'Con cừu', word: 'Be be!' }, { id: 'frog', name: 'Con ếch', word: 'Ộp ộp!' }] },
+    { id: 'family', name: 'Gia đình', ic: '👨‍👩‍👧', color: '#E5707F', photo: true, items: [
+      { id: 'bo', name: 'Bố', e: '👨' }, { id: 'me', name: 'Mẹ', e: '👩' }, { id: 'ong', name: 'Ông', e: '👴' }, { id: 'ba', name: 'Bà', e: '👵' },
+      { id: 'anh', name: 'Anh', e: '👦' }, { id: 'chi', name: 'Chị', e: '👧' }, { id: 'embe', name: 'Em bé', e: '👶' }, { id: 'be', name: 'Con', e: '🧒' }] },
+    { id: 'things', name: 'Đồ vật', ic: '🥛', color: '#5A9BE0', items: [
+      { id: 'coc', name: 'Cái cốc', e: '🥛' }, { id: 'bat', name: 'Cái bát', e: '🥣' }, { id: 'thia', name: 'Cái thìa', e: '🥄' }, { id: 'giuong', name: 'Cái giường', e: '🛏️' },
+      { id: 'giay', name: 'Đôi giày', e: '👟' }, { id: 'mu', name: 'Cái mũ', e: '🧢' }, { id: 'sach', name: 'Quyển sách', e: '📖' }, { id: 'den', name: 'Cái đèn', e: '💡' }] },
+    { id: 'toys', name: 'Đồ chơi', ic: '🧸', color: '#9566D9', items: [
+      { id: 'bong', name: 'Quả bóng', e: '⚽' }, { id: 'gau', name: 'Gấu bông', e: '🧸' }, { id: 'oto', name: 'Ô tô', e: '🚗' }, { id: 'bongbay', name: 'Bóng bay', e: '🎈' },
+      { id: 'xephinh', name: 'Xếp hình', e: '🧩' }, { id: 'trong', name: 'Cái trống', e: '🥁' }, { id: 'dieu', name: 'Con diều', e: '🪁' }, { id: 'ken', name: 'Cái kèn', e: '🎺' }] },
+    { id: 'colors', name: 'Màu sắc', ic: '🎨', color: '#43A047', items: [
+      { id: 'do', name: 'Màu đỏ', sw: '#E53935' }, { id: 'cam', name: 'Màu cam', sw: '#FB8C00' }, { id: 'vang', name: 'Màu vàng', sw: '#FDD835' }, { id: 'xla', name: 'Màu xanh lá', sw: '#43A047' },
+      { id: 'xdu', name: 'Màu xanh dương', sw: '#1E88E5' }, { id: 'tim', name: 'Màu tím', sw: '#8E24AA' }, { id: 'hong', name: 'Màu hồng', sw: '#F06292' }, { id: 'nau', name: 'Màu nâu', sw: '#795548' }] },
+    { id: 'fruit', name: 'Hoa quả', ic: '🍎', color: '#E5484D', items: [
+      { id: 'chuoi', name: 'Quả chuối', e: '🍌' }, { id: 'tao', name: 'Quả táo', e: '🍎' }, { id: 'cam', name: 'Quả cam', e: '🍊' }, { id: 'nho', name: 'Quả nho', e: '🍇' },
+      { id: 'dau', name: 'Quả dâu', e: '🍓' }, { id: 'dua', name: 'Quả dưa hấu', e: '🍉' }, { id: 'le', name: 'Quả lê', e: '🍐' }, { id: 'xoai', name: 'Quả xoài', e: '🥭' }] },
+    { id: 'vehicles', name: 'Xe cộ', ic: '🚌', color: '#34A89B', items: [
+      { id: 'oto', name: 'Ô tô', e: '🚗' }, { id: 'buyt', name: 'Xe buýt', e: '🚌' }, { id: 'xemay', name: 'Xe máy', e: '🛵' }, { id: 'xedap', name: 'Xe đạp', e: '🚲' },
+      { id: 'maybay', name: 'Máy bay', e: '✈️' }, { id: 'tau', name: 'Tàu hỏa', e: '🚆' }, { id: 'thuyen', name: 'Thuyền', e: '⛵' }, { id: 'cuuhoa', name: 'Xe cứu hỏa', e: '🚒' }] }
+  ];
+
+  /* ---------- Lưu trữ nhẹ (ảnh gia đình của bé, tab đang mở) ---------- */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+  };
+  const mem = {};
+
+  /* ---------- Âm thanh ---------- */
+  let ctx = null, master = null, voiceOn = true, seq = 0, viVoice = null, loaded = false;
+  const buffers = {};
+  function ensureAudio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      const comp = ctx.createDynamicsCompressor();
+      master = ctx.createGain(); master.gain.value = .95;
+      master.connect(comp); comp.connect(ctx.destination);
+    }
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    loadBuffers();
+    return true;
+  }
+  function loadBuffers() {
+    if (loaded || !ctx) return; loaded = true;
+    Object.keys(SOUNDS).forEach(k => SOUNDS[k].forEach((b64, i) => {
+      try {
+        const bin = atob(b64), u8 = new Uint8Array(bin.length);
+        for (let j = 0; j < bin.length; j++) u8[j] = bin.charCodeAt(j);
+        ctx.decodeAudioData(u8.buffer, b => { (buffers[k] = buffers[k] || [])[i] = b; }, () => {});
+      } catch (e) { /* bỏ qua */ }
+    }));
+  }
+  function playSample(id, i) {
+    const b = buffers[id] && buffers[id][i];
+    if (!b || !ctx) return;
+    const src = ctx.createBufferSource(); src.buffer = b;
+    src.connect(master); src.start(ctx.currentTime + .02);
+  }
+  function pickVoice() {
+    try {
+      const vi = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang));
+      viVoice = vi.find(v => /linh|female|nữ|hoai|my\b/i.test(v.name)) || vi.find(v => !/nam|male|minh|an\b/i.test(v.name)) || vi[0] || null;
+    } catch (e) { /* không có giọng đọc */ }
+  }
+  function say(text, done) {
+    let fired = false;
+    const fin = () => { if (!fired) { fired = true; done && done(); } };
+    if (!voiceOn || !('speechSynthesis' in window)) { setTimeout(fin, 50); return; }
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'vi-VN'; if (viVoice) u.voice = viVoice;
+      u.rate = .6; u.pitch = 1.1; u.volume = .9;
+      u.onend = fin; u.onerror = fin;
+      speechSynthesis.speak(u);
+      setTimeout(fin, 2600 + text.length * 60);
+    } catch (e) { setTimeout(fin, 50); }
+  }
+  if ('speechSynthesis' in window) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+
+  /* ---------- Hiệu ứng ---------- */
+  const STAR = c => `<svg viewBox="0 0 30 30"><polygon points="15,2 18.5,11 28,11.5 20.5,17.5 23,27 15,21.8 7,27 9.5,17.5 2,11.5 11.5,11" fill="${c}"/></svg>`;
+  const HEART = c => `<svg viewBox="0 0 30 30"><path d="M15 26C4 18 2 11 7 7.5c3.5-2.4 7 0 8 3 1-3 4.5-5.4 8-3C28 11 26 18 15 26z" fill="${c}"/></svg>`;
+  const COLORS = ['#FF6F91', '#FFC93C', '#4DB6E8', '#7CD35B', '#B084F0'];
+  function burst(card, d) {
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('span'); p.className = 'part';
+      const ang = (Math.PI * 2 * i) / 10 + Math.random() * .5, dist = 70 + Math.random() * 70;
+      p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+      p.style.setProperty('--dy', Math.sin(ang) * dist - 20 + 'px');
+      p.style.setProperty('--r', (Math.random() * 120 - 60) + 'deg');
+      const col = i % 3 === 0 ? d : COLORS[rnd(COLORS.length)];
+      p.innerHTML = i % 2 ? STAR(col) : HEART(col);
+      card.appendChild(p); setTimeout(() => p.remove(), 1000);
+    }
+  }
+
+  /* ---------- Thẻ ---------- */
+  const grid = document.getElementById('grid');
+  const animalState = {};   // id -> {p: ảnh, s: tiếng}
+  const REFRESH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><polyline points="20 3.5 20 8.5 15 8.5"/></svg>';
+  const CAM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.2" r="3.6"/></svg>';
+
+  function tap(item, card, theme) {
+    card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+    card.querySelector('.word').textContent = item.word || item.name;
+    burst(card, card.style.getPropertyValue('--d'));
+    ensureAudio();
+    const my = ++seq;
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
+    say(item.name, () => {
+      if (my !== seq) return;
+      if (theme.id === 'animals' && ctx) playSample(item.id, animalState[item.id].s);
+    });
+  }
+
+  function buildCard(item, i, theme) {
+    const [c, d] = theme.id === 'colors' ? ['#FFFFFF', item.sw] : PALETTE[i % PALETTE.length];
+    const b = document.createElement('div');
+    b.className = 'card'; b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', item.name);
+    b.style.setProperty('--c', c); b.style.setProperty('--d', d); b.style.setProperty('--delay', (-i * .45) + 's');
+    const art = document.createElement('div'); art.className = 'art';
+    const word = document.createElement('div'); word.className = 'word'; word.setAttribute('aria-hidden', 'true');
+    const nm = document.createElement('div'); nm.className = 'name'; nm.textContent = item.name;
+    b.append(word, art, nm);
+
+    if (theme.id === 'animals') {
+      const st = animalState[item.id] || (animalState[item.id] = { p: rnd(PHOTOS[item.id].length), s: rnd(SOUNDS[item.id].length) });
+      const img = document.createElement('img'); img.alt = item.name; img.draggable = false; img.src = PHOTOS[item.id][st.p];
+      art.append(img);
+      const r = document.createElement('button');
+      r.type = 'button'; r.className = 'rbtn'; r.innerHTML = REFRESH_SVG; r.setAttribute('aria-label', 'Đổi ảnh và tiếng kêu khác');
+      r.addEventListener('pointerdown', e => e.stopPropagation());
+      r.addEventListener('click', e => {
+        e.stopPropagation();
+        const np = PHOTOS[item.id].length, ns = SOUNDS[item.id].length;
+        if (np > 1) st.p = (st.p + 1 + rnd(np - 1)) % np;
+        if (ns > 1) st.s = (st.s + 1 + rnd(ns - 1)) % ns;
+        r.classList.remove('spin'); void r.offsetWidth; r.classList.add('spin');
+        img.classList.add('fade');
+        setTimeout(() => { img.src = PHOTOS[item.id][st.p]; img.classList.remove('fade'); }, 220);
+        tap(item, b, theme);
+      });
+      b.append(r);
+    } else if (item.sw) {
+      const s = document.createElement('div'); s.className = 'swatch'; s.style.setProperty('--sw', item.sw); art.append(s);
+    } else {
+      const own = theme.photo && store.get('fam-' + item.id);
+      if (own) { const img = document.createElement('img'); img.alt = item.name; img.src = own; art.append(img); }
+      else { const e = document.createElement('span'); e.className = 'emoji'; e.textContent = item.e; art.append(e); }
+      if (theme.photo) {
+        const cam = document.createElement('button');
+        cam.type = 'button'; cam.className = 'rbtn cam'; cam.innerHTML = CAM_SVG; cam.setAttribute('aria-label', 'Thêm ảnh thật của ' + item.name);
+        cam.addEventListener('pointerdown', e => e.stopPropagation());
+        cam.addEventListener('click', e => { e.stopPropagation(); pickPhoto(item.id); });
+        b.append(cam);
+        if (own) {
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'rbtn del'; del.textContent = '×'; del.setAttribute('aria-label', 'Bỏ ảnh, dùng hình mặc định');
+          del.addEventListener('pointerdown', e => e.stopPropagation());
+          del.addEventListener('click', e => { e.stopPropagation(); store.del('fam-' + item.id); show(theme.id); });
+          b.append(del);
+        }
+      }
+    }
+    b.addEventListener('pointerdown', e => { e.preventDefault(); tap(item, b, theme); });
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(item, b, theme); } });
+    return b;
+  }
+
+  /* ---------- Ảnh thật của gia đình ---------- */
+  const fileIn = document.getElementById('photoInput');
+  let photoFor = null;
+  function pickPhoto(id) { photoFor = id; fileIn.value = ''; fileIn.click(); }
+  fileIn.addEventListener('change', () => {
+    const f = fileIn.files && fileIn.files[0]; if (!f || !photoFor) return;
+    const id = photoFor, url = URL.createObjectURL(f), im = new Image();
+    im.onload = () => {
+      const S = 480, cv = document.createElement('canvas'); cv.width = cv.height = S;
+      const m = Math.min(im.width, im.height), sx = (im.width - m) / 2, sy = (im.height - m) * .3;
+      cv.getContext('2d').drawImage(im, sx, sy, m, m, 0, 0, S, S);
+      store.set('fam-' + id, cv.toDataURL('image/jpeg', .78)); URL.revokeObjectURL(url);
+      show('family');
+    };
+    im.onerror = () => URL.revokeObjectURL(url);
+    im.src = url;
+  });
+
+  /* ---------- Tab ---------- */
+  const tabs = document.getElementById('tabs');
+  let current = null;
+  function show(id) {
+    const theme = THEMES.find(t => t.id === id) || THEMES[0];
+    current = theme.id; store.set('tab', current);
+    document.documentElement.style.setProperty('--theme', theme.color);
+    tabs.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.id === current)));
+    try { speechSynthesis.cancel(); } catch (e) {}
+    seq++;
+    grid.replaceChildren(...theme.items.map((it, i) => buildCard(it, i, theme)));
+  }
+  THEMES.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.dataset.id = t.id; b.setAttribute('role', 'tab');
+    b.style.setProperty('--tc', t.color);
+    b.innerHTML = `<span class="ic" aria-hidden="true">${t.ic}</span><span>${t.name}</span>`;
+    b.addEventListener('click', () => { ensureAudio(); show(t.id); });
+    tabs.append(b);
+  });
+  show(store.get('tab') || 'animals');
+
+  /* Mở khóa âm thanh và giọng đọc ở lần chạm đầu tiên */
+  addEventListener('pointerdown', function unlock() {
+    ensureAudio();
+    try { if ('speechSynthesis' in window) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+    removeEventListener('pointerdown', unlock, true);
+  }, true);
+
+  /* ---------- Nút nhỏ ---------- */
+  const vb = document.getElementById('voiceBtn');
+  vb.addEventListener('pointerdown', e => e.stopPropagation());
+  vb.addEventListener('click', () => {
+    voiceOn = !voiceOn; vb.textContent = 'Giọng đọc: ' + (voiceOn ? 'Bật' : 'Tắt'); vb.setAttribute('aria-pressed', String(voiceOn));
+    if (!voiceOn) { try { speechSynthesis.cancel(); } catch (e) {} }
+  });
+  const cr = document.getElementById('credits'), list = document.getElementById('creditList');
+  const NAMES = { cat: 'Mèo', dog: 'Chó', cow: 'Bò', duck: 'Vịt', chicken: 'Gà', pig: 'Lợn', sheep: 'Cừu', frog: 'Ếch' };
+  function fillCredits() {
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    let h = '<h3>Ảnh</h3><ul>';
+    Object.keys(CREDITS.photos).forEach(k => { const c = CREDITS.photos[k]; h += `<li>${NAMES[k.replace(/\d+$/, '')]} ${k.slice(-1)}: ${esc(c.title)}, ${esc(c.artist)}, ${esc(c.lic)}</li>`; });
+    h += '</ul><h3>Tiếng kêu</h3><ul>';
+    Object.keys(CREDITS.sounds).forEach(k => { const c = CREDITS.sounds[k]; h += `<li>${NAMES[k.replace(/\d+$/, '')]} ${k.slice(-1)}: ${esc(c.title)}, ${esc(c.lic)}</li>`; });
+    list.innerHTML = h + '</ul>';
+  }
+  document.getElementById('creditBtn').addEventListener('pointerdown', e => e.stopPropagation());
+  document.getElementById('creditBtn').addEventListener('click', () => { fillCredits(); cr.hidden = false; });
+  document.getElementById('creditClose').addEventListener('click', () => { cr.hidden = true; });
+})();
+</script>
+</body>
+</html>

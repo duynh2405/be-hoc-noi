@@ -1,0 +1,262 @@
+{
+ "photos": {
+  "cat1": {
+   "title": "Calico cat, - Assisi, Italy.jpg",
+   "artist": "Terragio67",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cat2": {
+   "title": "Domestic cat by Shagil Kannur002.jpg",
+   "artist": "Shagil Kannur",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cat3": {
+   "title": "'Mumbai Doll-faced Persian kitten'6 weeks old..jpg",
+   "artist": "Rudolph.A.furtado",
+   "lic": "Public domain"
+  },
+  "cat4": {
+   "title": "Cat November 2010-1a.jpg",
+   "artist": "Alvesgaspar",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dog1": {
+   "title": "Close-up portrait of dog.jpg",
+   "artist": "Pittigrilli",
+   "lic": "CC BY-SA 4.0"
+  },
+  "dog2": {
+   "title": "Dog portrait Budapest.jpg",
+   "artist": "CONTRERAS Roberto",
+   "lic": "CC BY 4.0"
+  },
+  "dog3": {
+   "title": "Bloodhound Puppy.jpg",
+   "artist": "Ⅿeagan",
+   "lic": "CC BY 2.0"
+  },
+  "dog4": {
+   "title": "DSC09611a Search and Rescue Dog, Austrian Red Cross Perchtoldsdorf, 2024-10.jpg",
+   "artist": "Aciarium",
+   "lic": "CC BY 4.0"
+  },
+  "cow1": {
+   "title": "Cow horned portrait.jpg",
+   "artist": "Ernst Vikne",
+   "lic": "CC BY-SA 2.0"
+  },
+  "cow2": {
+   "title": "Cow head white.JPG",
+   "artist": "BRPever",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cow3": {
+   "title": "HF in der Rhön auf der Weide.jpg",
+   "artist": "Verum",
+   "lic": "CC BY-SA 3.0"
+  },
+  "cow4": {
+   "title": "Behi frisiarrak.jpg",
+   "artist": "Vista Alegre baserria",
+   "lic": "CC BY-SA 3.0"
+  },
+  "duck1": {
+   "title": "American Pekin Duck.jpg",
+   "artist": "Pat Hansen",
+   "lic": "CC BY-SA 4.0"
+  },
+  "duck2": {
+   "title": "Pekin Duck With Ducklings.jpg",
+   "artist": "Dakota Lynch",
+   "lic": "CC BY-SA 3.0"
+  },
+  "duck3": {
+   "title": "Pekin duck in Buddha park lake, Eluru.jpg",
+   "artist": "iMahesh",
+   "lic": "CC BY-SA 4.0"
+  },
+  "duck4": {
+   "title": "Pekin Duck and Wild Mallard 01.jpg",
+   "artist": "星外之神",
+   "lic": "CC BY-SA 4.0"
+  },
+  "chicken1": {
+   "title": "Rooster Detmold 2008.jpg",
+   "artist": "Wikimalte",
+   "lic": "CC BY-SA 4.0"
+  },
+  "chicken2": {
+   "title": "Rooster portrait with red comb and golden neck near Faial da Terra - 2026-05-27 - A6701514.jpg",
+   "artist": "Norbert Nagel",
+   "lic": "CC BY-SA 4.0"
+  },
+  "chicken3": {
+   "title": "Hen chicken.jpg",
+   "artist": "Thegreenj",
+   "lic": "CC BY-SA 3.0"
+  },
+  "chicken4": {
+   "title": "Portrait of rooster (Gallus domesticus), Ponte de Sor, Portugal (approx. GPS location) julesvernex2.jpg",
+   "artist": "Jules Verne Times Two",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pig1": {
+   "title": "Pigs in the Altai Mountains. Village Ortolyk.jpg",
+   "artist": "Alexandr frolov",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pig2": {
+   "title": "Cochon domestique (Sus scrofa domesticus) (2).jpg",
+   "artist": "Gzen92",
+   "lic": "CC BY-SA 4.0"
+  },
+  "pig3": {
+   "title": "Sow with piglet.jpg",
+   "artist": "Scott Bauer, USDA",
+   "lic": "Public domain"
+  },
+  "pig4": {
+   "title": "Pigs Sus scrofa domesticus 390 Possuja C.JPG",
+   "artist": "Anneli Salo",
+   "lic": "CC BY-SA 3.0"
+  },
+  "sheep1": {
+   "title": "Sheep, Stodmarsh 6.jpg",
+   "artist": "Keven Law, Los Angeles, USA",
+   "lic": "CC BY-SA 2.0"
+  },
+  "sheep2": {
+   "title": "Lamb Balkhausen Germany 1.jpg",
+   "artist": "Alexander Klink",
+   "lic": "CC BY 4.0"
+  },
+  "sheep3": {
+   "title": "Family Sheep Portrait (6079902850).jpg",
+   "artist": "Alex Proimos from Sydney, Australia",
+   "lic": "CC BY 2.0"
+  },
+  "sheep4": {
+   "title": "Lamb on a farm in Rust, Burgenland, Austria, 20220425 1349 5111.jpg",
+   "artist": "Jakub Hałun",
+   "lic": "CC BY-SA 4.0"
+  },
+  "frog1": {
+   "title": "Common Frog (1).jpg",
+   "artist": "Trachemys",
+   "lic": "CC BY 3.0"
+  },
+  "frog2": {
+   "title": "Dixi-Rana temporaria.jpg",
+   "artist": "Monika Betley",
+   "lic": "CC BY-SA 3.0"
+  },
+  "frog3": {
+   "title": "European Common Frog Rana temporaria.jpg",
+   "artist": "Richard Bartz, Munich aka Makro Freak Image:MFB.jpg",
+   "lic": "CC BY-SA 2.5"
+  },
+  "frog4": {
+   "title": "Grasfrosch-Rana-temporaria-side.jpg",
+   "artist": "Holger Krisp",
+   "lic": "CC BY 3.0"
+  }
+ },
+ "sounds": {
+  "cat1": {
+   "title": "Meow of a Siamese cat - freemaster2",
+   "lic": "CC0"
+  },
+  "cat2": {
+   "title": "Maullido de gata hembra joven",
+   "lic": "CC0"
+  },
+  "cat3": {
+   "title": "Meow of a pleading cat",
+   "lic": "Phạm vi công cộng"
+  },
+  "dog1": {
+   "title": "Barking of a dog",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dog2": {
+   "title": "Barking of a dog 2",
+   "lic": "CC BY-SA 3.0"
+  },
+  "dog3": {
+   "title": "Perro ladrando",
+   "lic": "CC BY-SA 4.0"
+  },
+  "cow1": {
+   "title": "Sound Ideas, COW - SINGLE MOO, ANIMAL 02",
+   "lic": "Phạm vi công cộng"
+  },
+  "cow2": {
+   "title": "Mudchute cow 1",
+   "lic": "CC BY-SA 3.0"
+  },
+  "cow3": {
+   "title": "Single Cow Moo",
+   "lic": "CC BY-SA 4.0"
+  },
+  "duck1": {
+   "title": "Anas platyrhynchos - Mallard - XC62258",
+   "lic": "CC BY-SA 3.0"
+  },
+  "duck2": {
+   "title": "Mudchute duck 1",
+   "lic": "CC BY-SA 3.0"
+  },
+  "duck3": {
+   "title": "Mudchute duck 2",
+   "lic": "CC BY-SA 3.0"
+  },
+  "chicken1": {
+   "title": "Hen announcing shes lain an egg",
+   "lic": "Phạm vi công cộng"
+  },
+  "chicken2": {
+   "title": "Medium rooster crowing",
+   "lic": "Phạm vi công cộng"
+  },
+  "chicken3": {
+   "title": "Small rooster crowing",
+   "lic": "Phạm vi công cộng"
+  },
+  "pig1": {
+   "title": "Mudchute pig 1",
+   "lic": "CC BY-SA 3.0"
+  },
+  "pig2": {
+   "title": "Mudchute pig 2",
+   "lic": "CC BY-SA 3.0"
+  },
+  "pig3": {
+   "title": "Mudchute pig 3",
+   "lic": "CC BY-SA 3.0"
+  },
+  "sheep1": {
+   "title": "Sheep bleating",
+   "lic": "Phạm vi công cộng"
+  },
+  "sheep2": {
+   "title": "Mudchute sheep 1",
+   "lic": "CC BY-SA 3.0"
+  },
+  "sheep3": {
+   "title": "Mudchute lamb 1",
+   "lic": "CC BY-SA 3.0"
+  },
+  "frog1": {
+   "title": "Single Frog Croak",
+   "lic": "CC BY-SA 4.0"
+  },
+  "frog2": {
+   "title": "Marsh frog (Pelophylax ridibundus) call",
+   "lic": "CC BY-SA 4.0"
+  },
+  "frog3": {
+   "title": "Banded Bull Frog Call",
+   "lic": "CC BY-SA 3.0"
+  }
+ }
+}
