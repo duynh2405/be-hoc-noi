@@ -37,6 +37,12 @@
   h1 { margin: 0; font-size: clamp(18px, 2.6vw, 26px); font-weight: 800; white-space: nowrap; }
   h1 span { color: var(--theme); }
   @media (max-height: 520px) { h1 { display: none; } }
+  @media (max-width: 700px) {
+    header { flex-wrap: wrap; row-gap: 0; padding: 6px 12px 0; min-height: 0; }
+    h1 { flex: 1; }
+    header .tabs { order: 3; flex: 0 0 100%; padding: 6px 2px 10px; }
+    header .tab { padding: 8px 14px 9px; }
+  }
   .tabs { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; scroll-snap-type: x proximity; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
@@ -50,7 +56,7 @@
   .tab[aria-selected="true"] { background: var(--tc); color: #fff; transform: translateY(-1px); }
   .tab:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tc); }
   .small {
-    flex: 0 0 auto; font: 600 14px/1 var(--display); color: var(--ink-soft);
+    flex: 0 0 auto; font: 600 13px/1 var(--display); color: var(--ink-soft);
     background: rgba(255,255,255,.75); border: 2px solid rgba(74,59,82,.15);
     border-radius: 999px; padding: 8px 12px; cursor: pointer;
   }
@@ -81,22 +87,22 @@
   .name { font-weight: 800; font-size: clamp(18px, 2.6vw, 30px); color: var(--ink); line-height: 1.1; padding: 2px 0; }
 
   .rbtn {
-    position: absolute; right: 8px; top: 8px; z-index: 4; width: 52px; height: 52px; border-radius: 50%;
-    border: 0; background: rgba(255,255,255,.92); color: var(--d); display: flex; align-items: center; justify-content: center;
+    position: absolute; right: 14px; top: 14px; z-index: 4; width: 44px; height: 44px; border-radius: 50%;
+    border: 0; background: rgba(255,255,255,.85); color: var(--d); display: flex; align-items: center; justify-content: center;
     box-shadow: 0 4px 0 rgba(0,0,0,.14), 0 6px 10px var(--shadow); cursor: pointer; padding: 0;
   }
-  .rbtn svg { width: 30px; height: 30px; }
+  .rbtn svg { width: 25px; height: 25px; }
   .rbtn.spin svg { animation: spin .55s ease; }
   .rbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.14); }
-  .rbtn.cam { right: auto; left: 8px; width: 44px; height: 44px; }
+  .rbtn.cam { right: auto; left: 14px; width: 40px; height: 40px; }
   .rbtn.cam svg { width: 24px; height: 24px; }
   .rbtn.del { top: auto; bottom: 46px; left: 8px; right: auto; width: 36px; height: 36px; font: 800 20px/1 var(--display); }
 
   .word {
-    position: absolute; left: 50%; top: 4%; z-index: 3; pointer-events: none;
+    position: absolute; left: 50%; bottom: 4px; z-index: 3; pointer-events: none;
     transform: translate(-50%, 0) scale(0); opacity: 0; white-space: nowrap;
-    font-weight: 800; font-size: clamp(26px, 4.4vw, 52px); color: #fff;
-    background: var(--d); padding: 2px 22px 6px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.14);
+    font-weight: 800; font-size: clamp(20px, 3.4vw, 38px); color: #fff; line-height: 1.15;
+    background: var(--d); padding: 1px 18px 4px; border-radius: 999px; box-shadow: 0 5px 0 rgba(0,0,0,.14);
   }
   .card.pop .word { animation: word 1.5s ease-out forwards; }
   .card.pop .art { animation: wiggle .75s ease-in-out; }
